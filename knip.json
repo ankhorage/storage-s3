@@ -1,0 +1,5 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "entry": ["eslint.config.mjs", ".prettierrc.js"],
+  "project": ["src/**/*.ts"]
+}

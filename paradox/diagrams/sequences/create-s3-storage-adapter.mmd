@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant participant_createContext as createContext
+  participant participant_createS3StorageAdapter as createS3StorageAdapter
+  participant participant_emptyToUndefined as emptyToUndefined
+  participant participant_error as error
+  participant participant_normalizeConfig as normalizeConfig
+  participant_createS3StorageAdapter->>participant_createContext: createContext()
+  participant_createContext->>participant_normalizeConfig: normalizeConfig()
+  participant_normalizeConfig->>participant_error: error()
+  participant_error-->>participant_normalizeConfig: return
+  participant_normalizeConfig->>participant_emptyToUndefined: emptyToUndefined()
+  participant_emptyToUndefined-->>participant_normalizeConfig: return
+  participant_normalizeConfig-->>participant_createContext: return
+  participant_createContext-->>participant_createS3StorageAdapter: return

@@ -1,0 +1,15 @@
+graph TD
+  package__ankhorage_storage_s3["Ankhorage S3 Storage"]
+  entrypoint_src_index_ts["src/index.ts"]
+  package__ankhorage_storage_s3 --> entrypoint_src_index_ts
+  module_src_createS3StorageAdapter_testSupport_ts["src/createS3StorageAdapter.testSupport.ts"]
+  package__ankhorage_storage_s3 -.-> module_src_createS3StorageAdapter_testSupport_ts
+  module_src_features_storage_adapters_createS3StorageAdapter_test_ts["src/features/storage/adapters/createS3StorageAdapter.test.ts"]
+  package__ankhorage_storage_s3 -.-> module_src_features_storage_adapters_createS3StorageAdapter_test_ts
+  module_src_features_storage_adapters_createS3StorageAdapter_test_ts --> module_src_createS3StorageAdapter_testSupport_ts
+  module_src_features_storage_adapters_createS3StorageAdapter_ts["src/features/storage/adapters/createS3StorageAdapter.ts"]
+  package__ankhorage_storage_s3 -.-> module_src_features_storage_adapters_createS3StorageAdapter_ts
+  module_src_features_storage_adapters_createS3StorageAdapter_ts --> module_src_types_s3Storage_ts
+  module_src_index_ts["src/index.ts"]
+  module_src_types_s3Storage_ts["src/types/s3Storage.ts"]
+  package__ankhorage_storage_s3 -.-> module_src_types_s3Storage_ts

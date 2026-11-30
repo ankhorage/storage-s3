@@ -1,0 +1,1044 @@
+{
+  "packageName": "Ankhorage S3 Storage",
+  "packageId": "@ankhorage/storage-s3",
+  "description": "Implements the provider-neutral StoragePort with AWS S3 for upload, removal, folder-scoped listing, and public or signed URL resolution.",
+  "purpose": "Provide an explicit S3-backed storage adapter that translates provider-neutral storage operations to the AWS SDK.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.2.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/storage-s3",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/createS3StorageAdapter.testSupport.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createS3ClientStub",
+        "mockS3Modules"
+      ]
+    },
+    {
+      "path": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/createS3StorageAdapter.testSupport.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/storage/adapters/createS3StorageAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/s3Storage.ts"
+      ],
+      "exports": [
+        "createS3StorageAdapter"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "createS3StorageAdapter",
+        "S3StorageAdapterConfig"
+      ]
+    },
+    {
+      "path": "src/types/s3Storage.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "S3StorageAdapterConfig"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "createS3StorageAdapter",
+      "title": null,
+      "description": "Create the provider-neutral storage port implemented by AWS S3.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 41,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "S3StorageAdapterConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: S3StorageAdapterConfig) => StoragePort",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "S3StorageAdapterConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StoragePort",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "S3StorageAdapterConfig",
+      "title": null,
+      "description": "Configure the existing S3 service and bucket credentials for a storage adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/s3Storage.ts",
+      "sourceLocation": {
+        "filePath": "src/types/s3Storage.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessKeyId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bucket",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "region",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "secretAccessKey",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sessionToken",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "createS3ClientStub",
+      "description": "Build a deterministic S3 command client for adapter unit tests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createS3StorageAdapter.testSupport.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "mockS3Modules",
+      "description": "Replace the AWS SDK modules with command-recording unit-test doubles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createS3StorageAdapter.testSupport.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "command",
+      "description": "Create a minimal AWS command constructor that retains command identity and input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createS3StorageAdapter.testSupport.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFixture",
+      "description": "Build a configured S3 adapter with deterministic AWS SDK test doubles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "setOperationResponses",
+      "description": "Supply one complete paginated S3 object response for operation assertions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectUpload",
+      "description": "Assert that upload retains identity and defaults to S3 no-overwrite semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectRemoval",
+      "description": "Assert that remove maps directly to the provider-neutral void result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectList",
+      "description": "Assert that list preserves S3's opaque next continuation token.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectResolved",
+      "description": "Await Bun's matcher through a native promise boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 172,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectPublicUrl",
+      "description": "Assert public S3 URL resolution preserves the storage identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectSignedUrl",
+      "description": "Assert signed URL resolution delegates expiry to the AWS signer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "line": 212,
+        "column": 1
+      }
+    },
+    {
+      "name": "createS3StorageAdapter",
+      "description": "Create the provider-neutral storage port implemented by AWS S3.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "createContext",
+      "description": "Construct an S3 client only after validating host-owned configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "upload",
+      "description": "Upload an object and use S3's conditional write unless upsert is enabled.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "remove",
+      "description": "Remove one object through the canonical storage remove operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "list",
+      "description": "List object metadata through S3 continuation-token pagination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolve",
+      "description": "Resolve an object to its public S3 address or a signed read URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 162,
+        "column": 1
+      }
+    },
+    {
+      "name": "readyContext",
+      "description": "Return a usable client context or the stored configuration failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeConfig",
+      "description": "Validate the credentials and regional endpoint required by S3.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 212,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBucket",
+      "description": "Require a request bucket or use the adapter's configured existing bucket.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 231,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePath",
+      "description": "Normalize a required S3 object key without changing its nested segments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 239,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizePrefix",
+      "description": "Normalize a folder prefix to match only objects contained by that folder.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 247,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeLimit",
+      "description": "Validate S3's bounded page-size range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 253,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeExpiry",
+      "description": "Validate the duration delegated to the AWS signing mechanism.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 261,
+        "column": 1
+      }
+    },
+    {
+      "name": "metadata",
+      "description": "Map S3 list metadata to the portable object metadata contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 268,
+        "column": 1
+      }
+    },
+    {
+      "name": "identity",
+      "description": "Preserve the caller's provider-neutral storage identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 283,
+        "column": 1
+      }
+    },
+    {
+      "name": "publicObjectUrl",
+      "description": "Build S3's virtual-hosted public object URL with each key segment encoded.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 288,
+        "column": 1
+      }
+    },
+    {
+      "name": "emptyToUndefined",
+      "description": "Convert optional text configuration fields to omitted values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 294,
+        "column": 1
+      }
+    },
+    {
+      "name": "operationError",
+      "description": "Classify AWS service responses separately from transport failures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 300,
+        "column": 1
+      }
+    },
+    {
+      "name": "providerError",
+      "description": "Translate AWS service failures into the portable storage result shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 307,
+        "column": 1
+      }
+    },
+    {
+      "name": "networkError",
+      "description": "Preserve AWS SDK transport failures as portable storage errors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 315,
+        "column": 1
+      }
+    },
+    {
+      "name": "error",
+      "description": "Construct one portable storage failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 320,
+        "column": 1
+      }
+    },
+    {
+      "name": "providerMessage",
+      "description": "Extract the message supplied by an AWS SDK error.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 327,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Narrow unknown provider error values to property records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "line": 332,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "createS3StorageAdapter",
+      "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+      "symbolName": "createS3StorageAdapter",
+      "description": "Create the provider-neutral storage port implemented by AWS S3.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/s3Storage.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toPath": "src/createS3StorageAdapter.testSupport.ts",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "toPath": "src/types/s3Storage.ts",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/createS3StorageAdapter.testSupport.ts",
+        "toSymbol": "command",
+        "callExpression": "command",
+        "sourcePath": "src/createS3StorageAdapter.testSupport.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createS3ClientStub",
+        "callExpression": "createS3ClientStub",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "mockS3Modules",
+        "callExpression": "mockS3Modules",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createS3StorageAdapter",
+        "callExpression": "createS3StorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "setOperationResponses",
+        "callExpression": "setOperationResponses",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expectUpload",
+        "callExpression": "expectUpload",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expectRemoval",
+        "callExpression": "expectRemoval",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expectList",
+        "callExpression": "expectList",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectUpload",
+        "toSymbol": "expectResolved",
+        "callExpression": "expectResolved",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expectResolved",
+        "callExpression": "expectResolved",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectRemoval",
+        "toSymbol": "expectResolved",
+        "callExpression": "expectResolved",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectList",
+        "toSymbol": "expectResolved",
+        "callExpression": "expectResolved",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expectPublicUrl",
+        "callExpression": "expectPublicUrl",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "expectSignedUrl",
+        "callExpression": "expectSignedUrl",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectPublicUrl",
+        "toSymbol": "expectResolved",
+        "callExpression": "expectResolved",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectSignedUrl",
+        "toSymbol": "expectResolved",
+        "callExpression": "expectResolved",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "createS3ClientStub",
+        "callExpression": "createS3ClientStub",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "mockS3Modules",
+        "callExpression": "mockS3Modules",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.test.ts",
+        "toSymbol": "createS3StorageAdapter",
+        "callExpression": "createS3StorageAdapter",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "createS3StorageAdapter",
+        "toSymbol": "createContext",
+        "callExpression": "createContext",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "upload",
+        "callExpression": "upload",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "remove",
+        "callExpression": "remove",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "list",
+        "callExpression": "list",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "createContext",
+        "toSymbol": "normalizeConfig",
+        "callExpression": "normalizeConfig",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "readyContext",
+        "callExpression": "readyContext",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "resolveBucket",
+        "callExpression": "resolveBucket",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "resolvePath",
+        "callExpression": "resolvePath",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "publicObjectUrl",
+        "callExpression": "publicObjectUrl",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "upload",
+        "toSymbol": "operationError",
+        "callExpression": "operationError",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "readyContext",
+        "callExpression": "readyContext",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "resolveBucket",
+        "callExpression": "resolveBucket",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "resolvePath",
+        "callExpression": "resolvePath",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "remove",
+        "toSymbol": "operationError",
+        "callExpression": "operationError",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "readyContext",
+        "callExpression": "readyContext",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "resolveBucket",
+        "callExpression": "resolveBucket",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "normalizeLimit",
+        "callExpression": "normalizeLimit",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "normalizePrefix",
+        "callExpression": "normalizePrefix",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/storage/adapters/createS3StorageAdapter.ts",
+        "toSymbol": "metadata",
+        "callExpression": "metadata",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "list",
+        "toSymbol": "operationError",
+        "callExpression": "operationError",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "readyContext",
+        "callExpression": "readyContext",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolveBucket",
+        "callExpression": "resolveBucket",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolvePath",
+        "callExpression": "resolvePath",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "publicObjectUrl",
+        "callExpression": "publicObjectUrl",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "normalizeExpiry",
+        "callExpression": "normalizeExpiry",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "getSignedUrl",
+        "callExpression": "getSignedUrl",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "operationError",
+        "callExpression": "operationError",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "readyContext",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeConfig",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeConfig",
+        "toSymbol": "emptyToUndefined",
+        "callExpression": "emptyToUndefined",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolveBucket",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "resolvePath",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeLimit",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "normalizeExpiry",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "metadata",
+        "toSymbol": "identity",
+        "callExpression": "identity",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "operationError",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "operationError",
+        "toSymbol": "providerError",
+        "callExpression": "providerError",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "operationError",
+        "toSymbol": "networkError",
+        "callExpression": "networkError",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "providerError",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "providerError",
+        "toSymbol": "providerMessage",
+        "callExpression": "providerMessage",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "networkError",
+        "toSymbol": "error",
+        "callExpression": "error",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createS3StorageAdapter",
+        "toType": "S3StorageAdapterConfig",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      },
+      {
+        "fromSymbol": "createS3StorageAdapter",
+        "toType": "StoragePort",
+        "sourcePath": "src/features/storage/adapters/createS3StorageAdapter.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

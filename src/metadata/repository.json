@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "adapter",
+  "title": "Ankhorage S3 Storage",
+  "summary": "Implements the provider-neutral StoragePort with AWS S3 for upload, removal, folder-scoped listing, and public or signed URL resolution.",
+  "purpose": "Provide an explicit S3-backed storage adapter that translates provider-neutral storage operations to the AWS SDK.",
+  "domain": "AWS S3 object storage adapter",
+  "responsibilities": [
+    "Create a StoragePort implementation from AWS region, credentials, and optional default bucket configuration.",
+    "Map upload, remove, list, and resolve operations to S3 requests.",
+    "Validate configuration and map provider or network failures into the shared storage operation result shape."
+  ],
+  "boundaries": [
+    "Does not define the provider-neutral storage capability catalog or StoragePort contract.",
+    "Does not own AWS account provisioning, credentials, or application composition.",
+    "Does not persist asset metadata outside S3."
+  ],
+  "audience": [
+    "Application maintainers selecting AWS S3 as their object-storage provider.",
+    "Runtime composition code that requires a configured StoragePort."
+  ],
+  "useCases": [
+    "Configure an S3-backed StoragePort with an optional default bucket.",
+    "Upload, remove, and list folder-scoped object metadata through common storage operations.",
+    "Resolve an object as a public URL or an expiring signed URL."
+  ],
+  "architecture": {
+    "role": "Outbound provider adapter translating StoragePort operations to AWS S3.",
+    "invariants": [
+      "The public factory returns the provider-neutral StoragePort.",
+      "Provider configuration is validated before client operations are used.",
+      "Provider and network failures are represented through the shared operation result boundary."
+    ]
+  },
+  "constraints": {
+    "limitations": [
+      "Requires reachable AWS S3 endpoints and valid AWS credentials.",
+      "Signed URL expiry and object behavior are constrained by AWS S3."
+    ]
+  }
+}

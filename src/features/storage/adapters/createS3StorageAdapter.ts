@@ -67,7 +67,7 @@ function createContext(input: S3StorageAdapterConfig): Context {
     : { config: null, client: null, error: config };
 }
 
-/*** Upload an object and use S3's conditional write when upsert is disabled. */
+/*** Upload an object and use S3's conditional write unless upsert is enabled. */
 async function upload(
   context: Context,
   input: Parameters<StoragePort['upload']>[0],
@@ -86,7 +86,7 @@ async function upload(
         Body: input.body,
         ContentType: input.contentType,
         CacheControl: input.cacheControl,
-        ...(input.upsert === false ? { IfNoneMatch: '*' } : {}),
+        ...(input.upsert === true ? {} : { IfNoneMatch: '*' }),
       }),
     );
     return {
@@ -243,9 +243,10 @@ function resolvePath(path: string): StorageSuccess<string> | StorageFailure {
     : { ok: true, data: normalized };
 }
 
-/*** Normalize a prefix to the object-key shape used by the existing adapter. */
+/*** Normalize a folder prefix to match only objects contained by that folder. */
 function normalizePrefix(prefix: string | undefined): string {
-  return prefix?.trim().replace(/^\/+|\/+$/g, '') ?? '';
+  const normalized = prefix?.trim().replace(/^\/+|\/+$/g, '') ?? '';
+  return normalized.length === 0 ? normalized : `${normalized}/`;
 }
 
 /*** Validate S3's bounded page-size range. */

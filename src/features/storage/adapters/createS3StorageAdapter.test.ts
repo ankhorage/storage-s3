@@ -50,7 +50,7 @@ it('implements upload, remove, and continuation-token listing through S3', async
       kind: 'ListObjectsV2Command',
       input: {
         Bucket: 'media',
-        Prefix: 'authoring',
+        Prefix: 'authoring/',
         ContinuationToken: 'current-page',
         MaxKeys: 2,
       },
@@ -75,7 +75,7 @@ function setOperationResponses(client: ReturnType<typeof createS3ClientStub>): v
   };
 }
 
-/*** Assert that upload retains identity and S3 no-overwrite semantics. */
+/*** Assert that upload retains identity and defaults to S3 no-overwrite semantics. */
 async function expectUpload(
   adapter: Awaited<ReturnType<typeof createFixture>>['adapter'],
 ): Promise<void> {
@@ -87,7 +87,6 @@ async function expectUpload(
       body: new Uint8Array([1, 2, 3]),
       contentType: 'image/png',
       cacheControl: 'max-age=60',
-      upsert: false,
     }),
     {
       ok: true,
@@ -102,6 +101,31 @@ async function expectUpload(
     },
   );
 }
+
+it('allows replacing an object only when upsert is explicitly enabled', async () => {
+  const { adapter, client } = await createFixture();
+  client.responses.PutObjectCommand = {};
+
+  await expectResolved(
+    adapter.upload({ bucket: 'media', path: 'hero.png', body: new Uint8Array([1]), upsert: true }),
+    {
+      ok: true,
+      data: {
+        asset: {
+          bucket: 'media',
+          path: 'hero.png',
+          publicUrl: 'https://media.s3.eu-central-1.amazonaws.com/hero.png',
+        },
+      },
+    },
+  );
+  expect(client.calls).toEqual([
+    {
+      kind: 'PutObjectCommand',
+      input: { Bucket: 'media', Key: 'hero.png', Body: new Uint8Array([1]) },
+    },
+  ]);
+});
 
 /*** Assert that remove maps directly to the provider-neutral void result. */
 async function expectRemoval(
